@@ -80,7 +80,7 @@ from chatter_themed_topics import (
     themed_metadata,
     themed_used,
 )
-from chatter_constants import RACE_NAMES
+from chatter_constants import race_id_for_name
 from chatter_prompts import (
     build_plain_statement_prompt,
     build_quest_statement_prompt,
@@ -158,11 +158,7 @@ def _general_thread_key(request, zone_id):
     posts in (General is split by faction)."""
     race = request.get('bot1_race')
     if not isinstance(race, int):
-        race = next(
-            (rid for rid, name in RACE_NAMES.items()
-             if name == race),
-            0,
-        )
+        race = race_id_for_name(race)
     return general_key(zone_id, get_race_faction(race))
 
 

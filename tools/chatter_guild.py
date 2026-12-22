@@ -114,7 +114,7 @@ def _query_speaker(db, bot_guid: int) -> Dict[str, object]:
 from chatter_constants import (
     GUILD_CHAT_TOPICS,
     GUILD_CHAT_TOPICS_RP,
-    RACE_NAMES,
+    race_id_for_name,
 )
 from chatter_general import _pick_length_hint
 from chatter_guild_profile import (
@@ -191,13 +191,12 @@ def _guild_themed_candidate(db, config, extra, participant, mode):
 # Review #4: never insult your own faction. Derive Alliance/Horde from race so
 # the prompt can pass the speaker's side and forbid self-faction jabs.
 def _faction_of(race_name: str) -> str:
-    """Faction of a race name, through its ID in RACE_NAMES."""
+    """Faction of a race name, through its ID (the ten races or the
+    server's added ones)."""
     if race_name == "Scourge":  # the DBC's internal name for Undead
         race_name = "Undead"
-    for race_id, name in RACE_NAMES.items():
-        if name == race_name:
-            return get_race_faction(race_id)
-    return ""
+    race_id = race_id_for_name(race_name)
+    return get_race_faction(race_id) if race_id else ""
 
 
 def _speaker_faction(speaker: Dict) -> str:

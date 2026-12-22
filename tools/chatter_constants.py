@@ -335,9 +335,58 @@ RACE_NAMES = {
 
 # Playable race IDs by faction: the one place a race decides the
 # faction (get_race_faction() and the faction-scoped SQL filters).
-# A server with races added through ChrRaces lists their IDs here.
+# Races added through ChrRaces join them at runtime from the
+# worldserver's llm_chatter_race_names (set_server_races()).
 ALLIANCE_RACE_IDS = (1, 3, 4, 7, 11)
 HORDE_RACE_IDS = (2, 5, 6, 8, 10)
+
+# Races the worldserver adds at startup (llm_chatter_race_names: races
+# added through ChrRaces, with their faction). set_server_races()
+# replaces these whole, never mutates them, so worker threads always
+# read a complete set. Read them through the functions below, not the
+# tuples above, wherever a race added on the server should count.
+_server_race_names = {}
+_server_alliance_ids = ()
+_server_horde_ids = ()
+
+
+def set_server_races(names, teams):
+    """Take the server's race names ({id: name}) and teams ({id: 0
+    Alliance, 1 Horde, 2 neither}) for the races beyond the ten."""
+    global _server_race_names, _server_alliance_ids, _server_horde_ids
+    extra = {rid: n for rid, n in names.items() if rid not in RACE_NAMES}
+    _server_race_names = extra
+    _server_alliance_ids = tuple(sorted(
+        rid for rid in extra if teams.get(rid) == 0))
+    _server_horde_ids = tuple(sorted(
+        rid for rid in extra if teams.get(rid) == 1))
+
+
+def all_race_names():
+    """The ten races' names and the server's added ones ({id: name})."""
+    merged = dict(_server_race_names)
+    merged.update(RACE_NAMES)
+    return merged
+
+
+def alliance_race_ids():
+    """Every Alliance race ID, the server's added races included."""
+    return ALLIANCE_RACE_IDS + _server_alliance_ids
+
+
+def horde_race_ids():
+    """Every Horde race ID, the server's added races included."""
+    return HORDE_RACE_IDS + _server_horde_ids
+
+
+def race_id_for_name(name, default=0):
+    """The race ID of a race name (the ten or the server's), else
+    default. A name more than one race carries (a race with a
+    form per faction, such as Pandaren) gives default too: only the
+    ID can tell those apart."""
+    ids = [rid for rid, race_name in all_race_names().items()
+           if race_name == name]
+    return ids[0] if len(ids) == 1 else default
 
 # =============================================================================
 # ROLEPLAY PERSONALITY DATA

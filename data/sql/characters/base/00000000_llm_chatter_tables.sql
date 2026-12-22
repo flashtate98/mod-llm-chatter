@@ -396,10 +396,12 @@ CREATE TABLE IF NOT EXISTS `llm_screenshot_proximity` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- Race names as the worldserver knows them, rewritten at every startup.
--- The bridge reads them for races outside the original ten (ChrRaces).
+-- The bridge reads them for races outside the original ten (ChrRaces),
+-- with their faction (team: 0 Alliance, 1 Horde, 2 neither).
 CREATE TABLE IF NOT EXISTS `llm_chatter_race_names` (
     `race_id` TINYINT UNSIGNED NOT NULL,
     `name` VARCHAR(64) NOT NULL,
+    `team` TINYINT UNSIGNED NOT NULL DEFAULT 2,
     PRIMARY KEY (`race_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 

@@ -29,7 +29,7 @@ from chatter_lore_data import (
     RACE_TOPICS,
 )
 from chatter_class_style import class_style
-from chatter_constants import CLASS_NAMES, RACE_NAMES
+from chatter_constants import CLASS_NAMES, race_id_for_name
 from chatter_guild_profile import indefinite_article as _a
 from chatter_progression import (
     audience_team,
@@ -57,7 +57,6 @@ from chatter_trainer_rumor_data import (
 
 logger = logging.getLogger(__name__)
 
-_RACE_IDS = {name: race_id for race_id, name in RACE_NAMES.items()}
 
 CHANNEL_KINDS = {
     'guild': ('faction', 'race', 'class', 'race_class', 'expansion',
@@ -142,7 +141,7 @@ def _class_name(value):
 
 
 def race_faction(race):
-    return get_race_faction(_RACE_IDS.get(race, 0))
+    return get_race_faction(race_id_for_name(race))
 
 
 def speaker_profile(db, bot: Dict, faction: str = '') -> Dict:

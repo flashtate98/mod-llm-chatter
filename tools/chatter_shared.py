@@ -22,7 +22,7 @@ from chatter_lore_data import RACE_CLASS_NOTES
 from chatter_constants import (
     ZONE_LEVELS, ZONE_NAMES,
     CLASS_NAMES,
-    ALLIANCE_RACE_IDS, HORDE_RACE_IDS,
+    alliance_race_ids, horde_race_ids,
     RACE_SPEECH_PROFILES,
     CLASS_SPEECH_MODIFIERS,
     CLASS_ROLE_MAP, ROLE_COMBAT_PERSPECTIVES,
@@ -529,9 +529,9 @@ def get_race_faction(race_id) -> str:
         race_id = int(race_id)
     except (TypeError, ValueError):
         return ""
-    if race_id in ALLIANCE_RACE_IDS:
+    if race_id in alliance_race_ids():
         return "Alliance"
-    if race_id in HORDE_RACE_IDS:
+    if race_id in horde_race_ids():
         return "Horde"
     return ""
 

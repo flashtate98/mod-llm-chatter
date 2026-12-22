@@ -13,9 +13,10 @@ from chatter_constants import (
     CLASS_IDS,
     CLASS_NAMES,
     EMOTE_LIST,
-    RACE_NAMES,
-    ALLIANCE_RACE_IDS,
-    HORDE_RACE_IDS,
+    alliance_race_ids,
+    horde_race_ids,
+    all_race_names,
+    set_server_races,
     WEAPON_SUBCLASS_NAMES,
     ZONE_COORDINATES,
     ZONE_LEVELS,
@@ -164,41 +165,44 @@ def get_creature_entry_column(db):
     return _creature_entry_col
 
 
-# Race names the worldserver wrote at startup, for races outside
-# RACE_NAMES (added through ChrRaces). Replaced, never mutated, by
-# load_race_names() so worker threads always read a whole dict.
-_server_race_names: Dict[int, str] = {}
-
-
 def load_race_names(db) -> None:
-    """Refresh the race names from llm_chatter_race_names.
+    """Refresh the races the worldserver wrote to
+    llm_chatter_race_names at startup (races added through ChrRaces,
+    with their faction) into chatter_constants (set_server_races).
 
-    Keeps the previous names when the table cannot be read (not
-    created yet, or the worldserver has not started).
+    Keeps the previous races when the table cannot be read (not
+    created yet, or the worldserver has not started). A table from
+    before its team column still gives the names, with no faction.
     """
-    global _server_race_names
     try:
         cursor = db.cursor(dictionary=True)
-        cursor.execute(
-            "SELECT race_id, name FROM llm_chatter_race_names"
-        )
+        try:
+            cursor.execute(
+                "SELECT race_id, name, team FROM llm_chatter_race_names"
+            )
+        except Exception:
+            cursor.execute(
+                "SELECT race_id, name FROM llm_chatter_race_names"
+            )
         rows = cursor.fetchall()
         cursor.close()
     except Exception:
         logger.debug("Could not read race names", exc_info=True)
         return
-    _server_race_names = {
+    names = {
         int(row['race_id']): row['name']
         for row in rows if row.get('name')
     }
+    teams = {
+        int(row['race_id']): int(row['team'])
+        for row in rows if row.get('team') is not None
+    }
+    set_server_races(names, teams)
 
 
 def get_race_name(race_id: int, default: str = "Unknown") -> str:
     """Get human-readable race name from race ID."""
-    return (
-        RACE_NAMES.get(race_id)
-        or _server_race_names.get(race_id, default)
-    )
+    return all_race_names().get(race_id, default)
 
 
 def wait_for_database(
@@ -1047,8 +1051,8 @@ def get_recent_zone_messages(
         return []
     try:
         race_ids = {
-            'Alliance': ALLIANCE_RACE_IDS,
-            'Horde': HORDE_RACE_IDS,
+            'Alliance': alliance_race_ids(),
+            'Horde': horde_race_ids(),
         }.get(faction)
         faction_filter = (
             'AND c.race IN ('

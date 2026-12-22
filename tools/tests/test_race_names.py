@@ -3,6 +3,7 @@
 import unittest
 
 import test_persona_coherence  # dependency stubs and tools path
+import chatter_constants
 import chatter_db
 import chatter_guild
 import chatter_shared
@@ -48,7 +49,7 @@ _SERVER_ROWS = [
 
 class RaceNameTests(unittest.TestCase):
     def tearDown(self):
-        chatter_db._server_race_names = {}
+        chatter_constants.set_server_races({}, {})
 
     def test_without_server_names_only_the_ten_are_known(self):
         self.assertEqual(get_race_name(10), 'Blood Elf')

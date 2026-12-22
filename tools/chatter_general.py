@@ -77,7 +77,7 @@ from chatter_mode import (
     build_player_identity,
 )
 from chatter_constants import (
-    ALLIANCE_RACE_IDS, HORDE_RACE_IDS,
+    alliance_race_ids, horde_race_ids,
     LENGTH_HINTS, RP_LENGTH_HINTS,
 )
 from chatter_links import resolve_and_format_links
@@ -186,8 +186,8 @@ def _get_general_chat_history(
         limit = _chat_history_limit
     cursor = db.cursor(dictionary=True)
     race_ids = {
-        'Alliance': ALLIANCE_RACE_IDS,
-        'Horde': HORDE_RACE_IDS,
+        'Alliance': alliance_race_ids(),
+        'Horde': horde_race_ids(),
     }.get(faction)
     race_filter = (
         'AND c.race IN ('

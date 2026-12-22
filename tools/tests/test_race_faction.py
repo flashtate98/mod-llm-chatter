@@ -84,16 +84,49 @@ class RaceFactionTests(unittest.TestCase):
         )
         self.assertEqual(chatter_guild._speaker_faction({}), '')
 
+    def tearDown(self):
+        chatter_constants.set_server_races({}, {})
+
     def test_added_race_reaches_faction_and_sql_filter(self):
-        added = ALLIANCE_RACE_IDS + (22,)
-        with patch.object(chatter_constants, 'ALLIANCE_RACE_IDS', added),                 patch('chatter_shared.ALLIANCE_RACE_IDS', added),                 patch('chatter_db.ALLIANCE_RACE_IDS', added):
-            self.assertEqual(get_race_faction(22), 'Alliance')
-            self.assertTrue(_carrier_speaks(22, 'Alliance'))
-            chatter_db.get_recent_zone_messages(
-                _DB(), 12, faction='Alliance'
-            )
-            expected = ', '.join(str(i) for i in added)
-            self.assertIn(f'c.race IN ({expected})', _Cursor.query)
+        # As the worldserver writes them: race 22 Alliance, 27 Horde,
+        # 54 neither (a form, not a playable race).
+        chatter_constants.set_server_races(
+            {22: 'Eredar', 27: "Mag'har Orc", 54: 'Gilnean'},
+            {22: 0, 27: 1, 54: 2},
+        )
+        self.assertEqual(get_race_faction(22), 'Alliance')
+        self.assertEqual(get_race_faction(27), 'Horde')
+        self.assertEqual(get_race_faction(54), '')
+        self.assertTrue(_carrier_speaks(22, 'Alliance'))
+        self.assertEqual(
+            chatter_guild._speaker_faction({'race': "Mag'har Orc"}),
+            'Horde',
+        )
+        chatter_db.get_recent_zone_messages(
+            _DB(), 12, faction='Alliance'
+        )
+        expected = ', '.join(str(i) for i in ALLIANCE_RACE_IDS + (22,))
+        self.assertIn(f'c.race IN ({expected})', _Cursor.query)
+        chatter_db.get_recent_zone_messages(
+            _DB(), 12, faction='Horde'
+        )
+        expected = ', '.join(str(i) for i in HORDE_RACE_IDS + (27,))
+        self.assertIn(f'c.race IN ({expected})', _Cursor.query)
+
+    def test_server_teams_load_from_the_table(self):
+        class _Rows(_Cursor):
+            def fetchall(self):
+                return [{'race_id': 22, 'name': 'Eredar', 'team': 0},
+                        {'race_id': 1, 'name': 'Human', 'team': 0}]
+
+        class _RowsDB(_DB):
+            def cursor(self, *args, **kwargs):
+                return _Rows()
+
+        chatter_db.load_race_names(_RowsDB())
+        self.assertIn('team', _Cursor.query)
+        self.assertEqual(get_race_faction(22), 'Alliance')
+        self.assertEqual(chatter_db.get_race_name(22), 'Eredar')
 
 
 if __name__ == '__main__':

@@ -1651,10 +1651,18 @@ void SaveRaceNames()
         if (raceName == "Unknown")
             continue;
 
+        // The faction too, so the bridge's faction filters take
+        // races added through ChrRaces: 0 Alliance, 1 Horde, 2
+        // neither (ChrRaces' TeamID 7 / 1; read directly, as
+        // Player::TeamIdForRace logs every non-playable race).
+        ChrRacesEntry const* race = sChrRacesStore.LookupEntry(raceId);
+        uint32 const team = race->TeamID == 7 ? 0
+            : race->TeamID == 1 ? 1 : 2;
+
         trans->Append(
             "INSERT INTO llm_chatter_race_names "
-            "(race_id, name) VALUES ({}, '{}')",
-            raceId, EscapeString(raceName));
+            "(race_id, name, team) VALUES ({}, '{}', {})",
+            raceId, EscapeString(raceName), team);
     }
     CharacterDatabase.CommitTransaction(trans);
 }
