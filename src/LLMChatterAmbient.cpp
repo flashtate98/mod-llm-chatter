@@ -907,8 +907,10 @@ static void QueueChatterRequest(
     std::string bot1Name = bot1->GetName();
     std::string bot1Class =
         GetChatterClassName(bot1->getClass());
+    // Escaped: a race added through ChrRaces can carry an apostrophe
+    // (Mag'har Orc), and these go into single-quoted SQL.
     std::string bot1Race =
-        GetRaceName(bot1->getRace());
+        EscapeString(GetRaceName(bot1->getRace()));
     uint8 bot1Level = bot1->GetLevel();
 
     std::string escapedZoneName =
@@ -937,8 +939,10 @@ static void QueueChatterRequest(
         std::string bot2Name = bot2->GetName();
         std::string bot2Class =
             GetChatterClassName(bot2->getClass());
+        // Escaped: a race added through ChrRaces can carry an apostrophe
+        // (Mag'har Orc), and these go into single-quoted SQL.
         std::string bot2Race =
-            GetRaceName(bot2->getRace());
+            EscapeString(GetRaceName(bot2->getRace()));
         uint8 bot2Level = bot2->GetLevel();
 
         std::string columns =
@@ -972,8 +976,10 @@ static void QueueChatterRequest(
             std::string bot3Name = bot3->GetName();
             std::string bot3Class =
                 GetChatterClassName(bot3->getClass());
+            // Escaped: a race added through ChrRaces can carry an apostrophe
+            // (Mag'har Orc), and these go into single-quoted SQL.
             std::string bot3Race =
-                GetRaceName(bot3->getRace());
+                EscapeString(GetRaceName(bot3->getRace()));
             uint8 bot3Level = bot3->GetLevel();
             columns +=
                 ", bot3_guid, bot3_name, bot3_class, "
@@ -992,8 +998,10 @@ static void QueueChatterRequest(
             std::string bot4Name = bot4->GetName();
             std::string bot4Class =
                 GetChatterClassName(bot4->getClass());
+            // Escaped: a race added through ChrRaces can carry an apostrophe
+            // (Mag'har Orc), and these go into single-quoted SQL.
             std::string bot4Race =
-                GetRaceName(bot4->getRace());
+                EscapeString(GetRaceName(bot4->getRace()));
             uint8 bot4Level = bot4->GetLevel();
             columns +=
                 ", bot4_guid, bot4_name, bot4_class, "
