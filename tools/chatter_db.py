@@ -1,6 +1,7 @@
 """DB/query helpers extracted from chatter_shared (N15/N16)."""
 
 import logging
+import re
 import threading
 import time
 from typing import Dict, List, Optional, Tuple
@@ -189,8 +190,11 @@ def load_race_names(db) -> None:
     except Exception:
         logger.debug("Could not read race names", exc_info=True)
         return
+    # Colour codes in a ChrRaces name (|cffc41f3bPandaren|r) are left
+    # out: prompts and profile keys use the plain name.
     names = {
-        int(row['race_id']): row['name']
+        int(row['race_id']): re.sub(
+            r'\|c[0-9a-fA-F]{8}|\|r', '', row['name']).strip()
         for row in rows if row.get('name')
     }
     teams = {

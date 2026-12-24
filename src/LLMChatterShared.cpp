@@ -1607,7 +1607,29 @@ std::string GetChrRacesName(uint32 raceId)
     char const* name = race->name[locale];
     if (!name || !*name)
         name = race->name[LOCALE_enUS];
-    return name ? name : "";
+    if (!name)
+        return "";
+
+    // Colour codes in the name (FlashWOW's two Pandaren rows are
+    // "Pandaren|cffc41f3b|r" and "Pandaren|cff0070de|r") are left out.
+    std::string plain;
+    for (char const* c = name; *c; ++c)
+    {
+        if (c[0] == '|' && (c[1] == 'c' || c[1] == 'C'))
+        {
+            int skip = 1;
+            while (skip < 10 && c[skip]) ++skip;
+            c += skip - 1;
+            continue;
+        }
+        if (c[0] == '|' && (c[1] == 'r' || c[1] == 'R'))
+        {
+            ++c;
+            continue;
+        }
+        plain += *c;
+    }
+    return plain;
 }
 
 std::string GetRaceName(uint8 raceId)

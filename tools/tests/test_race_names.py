@@ -89,6 +89,32 @@ class RaceNameTests(unittest.TestCase):
             chatter_themed_topics.race_faction('Pandaren'), ''
         )
 
+    def test_colour_codes_are_left_out_of_names(self):
+        # FlashWOW's ChrRaces tells its two Pandaren apart by colour.
+        load_race_names(_DB([
+            {'race_id': 15, 'name': 'Pandaren|cffc41f3b|r'},
+            {'race_id': 17, 'name': 'Pandaren|cff0070de|r'},
+        ]))
+        self.assertEqual(get_race_name(15), 'Pandaren')
+        self.assertEqual(get_race_name(17), 'Pandaren')
+
+
+class RaceSpeechProfileTests(unittest.TestCase):
+    def test_every_server_race_has_a_profile(self):
+        for name in ('Goblin', 'Worgen', 'Pandaren', 'Vulpera',
+                     "Mag'har Orc", 'Dracthyr', 'Mechagnome'):
+            profile = chatter_shared.get_race_speech_profile(name)
+            self.assertIsNotNone(profile, name)
+            self.assertTrue(profile['vocabulary'], name)
+
+    def test_forms_speak_as_their_race(self):
+        self.assertIs(
+            chatter_shared.get_race_speech_profile('Gilnean'),
+            chatter_shared.get_race_speech_profile('Worgen'))
+        self.assertIs(
+            chatter_shared.get_race_speech_profile('Visage'),
+            chatter_shared.get_race_speech_profile('Dracthyr'))
+
 
 if __name__ == '__main__':
     unittest.main()

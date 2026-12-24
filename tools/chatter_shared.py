@@ -1430,6 +1430,9 @@ _ZONE_FLAVOR_LOCALE_MAPS: Dict[str, Dict[int, str]] = locale_dataset("ZONE_FLAVO
 _RACE_SPEECH_LOCALE_MAPS: Dict[str, Dict[str, Dict]] = locale_dataset("RACE_SPEECH_PROFILES")
 
 
+_RACE_SPEECH_ALIASES = {"Gilnean": "Worgen", "Visage": "Dracthyr"}
+
+
 def get_race_speech_profile(race: str) -> Optional[Dict]:
     """Get race speech profile for prompt context.
 
@@ -1439,6 +1442,8 @@ def get_race_speech_profile(race: str) -> Optional[Dict]:
     RACE_SPEECH_PROFILES entry, mirroring get_zone_flavor()'s
     locale-fallback pattern.
     """
+    # A race's form (FlashWOW: Gilnean, Visage) speaks as the race.
+    race = _RACE_SPEECH_ALIASES.get(race, race)
     locale = get_language_locale_code()
     if locale:
         localized_map = _RACE_SPEECH_LOCALE_MAPS.get(locale)
