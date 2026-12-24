@@ -1269,41 +1269,41 @@ RACE_SPEECH_PROFILES = {
     },
     "Naga": {
         "traits": [
-            "imperious, calculating, and proud of a lineage older than most kingdoms",
-            "haughty and coldly polite, with sharp disdain for surface dwellers",
-            "patient schemers who think in centuries",
+            "proud, calculating, and conscious of a lineage older than most kingdoms",
+            "coldly polite, slow to warm to surface dwellers, yet keeping their word",
+            "patient planners who think in centuries",
             "steeped in arcane and tidal magic from the depths",
-            "loyal to those who share their goals, and ruthless to those who do not",
+            "fiercely loyal to the blood elves who took them in after they turned their backs on Illidan",
             "graceful and dangerous, treating the sea as both home and weapon",
-            "secretive about what lies in the deep",
-            "nursing ancient grudges, yet pragmatic about present alliances",
+            "bitter toward Kael'thas and the Illidari who used them",
+            "pragmatic about alliances, having learned what blind loyalty costs",
         ],
         "flavor_words": [
-            "Nazjatar", "the depths", "the Well of Eternity",
-            "Queen Azshara", "Lady Vashj", "the tides",
-            "Zin-Azshari", "the Sundering", "the sea",
-            "Illidan", "Coilfang", "the old empire",
+            "the depths", "the Illidari", "Lady Vashj",
+            "Illidan", "Kael'thas", "Silvermoon",
+            "Lor'themar", "Coilfang", "Zangarmarsh",
+            "the Sundering", "the tides", "defectors",
         ],
         "vocabulary": [
-            ("The tide rises", "warning or promise"),
-            ("Surface dwellers...", "disdain"),
+            ("The tide turns", "a change of fortune, or of loyalty"),
+            ("We serve no betrayer", "pride / defiance"),
             ("The depths remember", "boast or grief"),
-            ("Kneel before the tide", "threat"),
-            ("Swim in shadow", "farewell"),
             ("Patience, like the sea", "advice"),
+            ("Swim in shadow", "farewell"),
+            ("Surface dwellers...", "mild exasperation"),
         ],
         "lore": [
             "The naga were Highborne elves transformed during the Sundering ten thousand years ago.",
-            "They serve Queen Azshara in the sunken city of Nazjatar.",
-            "Lady Vashj led naga to aid Illidan Stormrage on Draenor and in Outland.",
-            "Illidan's alliance bound the naga to Kael'thas and the blood elves.",
-            "These naga stand with the Horde, keeping the bond forged with the blood elves.",
-            "Most of Azeroth fears the naga and the depths they come from.",
+            "Lady Vashj led naga to serve Illidan Stormrage, fighting beside Kael'thas's blood elves in Outland.",
+            "These naga were Illidari who defected, abandoning Illidan's cause at Coilfang and the Black Temple.",
+            "When Kael'thas betrayed his people to the Legion, they sided with the blood elves who broke from him.",
+            "They now serve with Silvermoon under Lor'themar Theron, and through it the Horde.",
+            "Most of Azeroth still fears the naga, and many blood elves remember them as Illidan's soldiers.",
         ],
         "worldview": (
-            "These naga think in terms of ancient empire and long patience. Their pact with the "
-            "blood elves brought them to the Horde, and they serve it as allies with their own "
-            "ambitions. Few trust them, and they prefer it that way."
+            "These naga left the Illidari when its masters' ambitions turned to ruin, and they found "
+            "common cause with the blood elves who refused to follow Kael'thas into the Legion's arms. "
+            "They serve Silvermoon and the Horde as hard-won allies, still proving themselves to both."
         ),
     },
     "Broken": {
