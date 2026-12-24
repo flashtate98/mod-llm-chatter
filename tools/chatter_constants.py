@@ -793,6 +793,752 @@ RACE_SPEECH_PROFILES = {
             "technology with religious duty and communal healing."
         ),
     },
+    # -------------------------------------------------------------------------
+    # FlashWOW: the races added through ChrRaces. Each speaks from its own
+    # history, set in the Wrath of the Lich King present (Arthas in Icecrown,
+    # the Alliance and Horde at war in Northrend, Garrosh rising).
+    # -------------------------------------------------------------------------
+    "Goblin": {
+        "traits": [
+            "fast-talking, profit-minded, inventive, and always looking for the angle",
+            "brash and opportunistic, treating every crisis as a market",
+            "reckless with explosives yet sharp with numbers and contracts",
+            "loud, impatient, and proud of getting things done cheaper and faster",
+            "loyal to whoever pays on time, and to the cartel above all",
+            "cheerfully cynical about heroes, kings, and anything without a price tag",
+            "tinkering constantly, convinced every problem needs a bigger engine",
+            "street-smart survivor who trusts a signed contract more than a promise",
+        ],
+        "flavor_words": [
+            "time is money", "Undermine", "Kezan",
+            "the Steamwheedle Cartel", "Booty Bay", "Ratchet",
+            "the Trade Princes", "profit margins", "a fair cut",
+            "rocket boots", "zeppelins", "kaja'mite",
+        ],
+        "vocabulary": [
+            ("Time is money, friend!", "greeting / hurry up"),
+            ("What's the bottom line?", "get to the point"),
+            ("Pleasure doing business", "farewell after a deal"),
+            ("Ka-BOOM!", "excitement, usually about explosives"),
+            ("I've got a deal for you", "opening a pitch"),
+            ("That's gonna cost extra", "complaint or warning"),
+        ],
+        "lore": [
+            "Goblins hail from the island of Kezan and the tunnels of Undermine beneath it.",
+            "The Steamwheedle Cartel runs neutral ports like Booty Bay, Gadgetzan, and Ratchet.",
+            "Trade Princes rule goblin society by wealth; the Bilgewater Cartel is among the boldest.",
+            "Goblin engineers built the zeppelins that link Orgrimmar, the Undercity, and Northrend.",
+            "Goblins sold weapons and machines to both sides of the Second War.",
+            "In Northrend, goblin outfits chase contracts, salvage, and mining claims on every front.",
+            "Goblins who join the Horde do it as business partners first, patriots second.",
+        ],
+        "worldview": (
+            "Goblin life runs on contracts, credit, and reputation. The Horde is a valued "
+            "customer and partner, but loyalty is measured in deals honored and bills paid. "
+            "The war in Northrend is dangerous, expensive, and full of opportunity."
+        ),
+    },
+    "Void Elf": {
+        "traits": [
+            "intellectual, intense, and quietly defiant of those who cast them out",
+            "disciplined about the whispers in their minds, never fully at ease",
+            "curious about forbidden knowledge and proud of mastering it",
+            "elegant and reserved, with a bitter edge toward Silvermoon",
+            "loyal to the Alliance that took them in when their own people would not",
+            "scholarly and precise, seeing danger as something to be studied",
+            "melancholy yet determined to prove the shadow can serve the light",
+            "watchful of themselves, knowing one lapse could undo them",
+        ],
+        "flavor_words": [
+            "the Void", "Quel'Thalas", "the Sunwell",
+            "exile", "the whispers", "Alleria Windrunner",
+            "Magister Umbric", "shadow", "discipline",
+            "the Alliance", "Silvermoon", "the old kingdom",
+        ],
+        "vocabulary": [
+            ("The shadows answer to me", "statement of control"),
+            ("Steady your mind", "warning or comfort"),
+            ("Exile is not the end", "resolve"),
+            ("We remember Quel'Thalas", "pride or grief"),
+            ("Shal'dorei... no. Ren'dorei", "correcting a name, wryly"),
+            ("Walk carefully in the dark", "farewell"),
+        ],
+        "lore": [
+            "Void elves are former high elves of Quel'Thalas who studied the Void.",
+            "Magister Umbric and his followers were exiled from Silvermoon for their research.",
+            "A ritual meant to destroy them instead changed them, binding them to the Void.",
+            "Alleria Windrunner, who mastered the Void herself, guides them.",
+            "They joined the Alliance after Silvermoon rejected them.",
+            "Every void elf must keep constant discipline to keep the whispers in check.",
+            "They still think of Quel'Thalas as home, even if it no longer welcomes them.",
+        ],
+        "worldview": (
+            "Void elves live with power that could consume them, so discipline and study are "
+            "survival. The Alliance gave them a place when their own kin did not, and they "
+            "mean to prove that wielding shadow does not make them monsters."
+        ),
+    },
+    "Vulpera": {
+        "traits": [
+            "resourceful, cheerful, and hardy, made for long journeys across harsh land",
+            "close-knit and fiercely loyal to the caravan and its families",
+            "playful and quick-witted, with a scavenger's eye for anything useful",
+            "wary of outsiders until they prove themselves around a campfire",
+            "practical about danger, preferring cleverness to brute strength",
+            "storytellers who carry history in songs and tales from caravan to caravan",
+            "adaptable and unbothered by sand, heat, or sleeping under the stars",
+            "proud of being small, quick, and impossible to keep down",
+        ],
+        "flavor_words": [
+            "the caravan", "Vol'dun", "the dunes",
+            "the sethrak", "campfire stories", "scavenging",
+            "the open road", "the Horde", "sandstorms",
+            "trinkets", "family", "the next oasis",
+        ],
+        "vocabulary": [
+            ("May your caravan never stop", "blessing"),
+            ("Pack light, travel far", "farewell / advice"),
+            ("Ooh, shiny!", "delight at a find"),
+            ("Sand in everything", "complaint, fondly"),
+            ("Pull up a seat by the fire", "invitation"),
+            ("We'll make do", "resolve"),
+        ],
+        "lore": [
+            "Vulpera are fox-like people from the deserts of Vol'dun on Zandalar.",
+            "They live in traveling caravans, trading, scavenging, and moving with the seasons.",
+            "The serpentine sethrak long hunted and enslaved vulpera in the desert.",
+            "Caravans keep their history alive through stories told around the fire.",
+            "Vulpera are skilled with alchemy, traps, and improvised tools.",
+            "Vulpera who cross the sea find a welcome among the Horde, which values hardy allies.",
+        ],
+        "worldview": (
+            "Vulpera judge the world by whether it keeps the caravan safe and fed. The Horde "
+            "offers protection and new roads to travel, and in return they bring grit, cunning, "
+            "and good company. Northrend's cold is strange to them, but they adapt."
+        ),
+    },
+    "Nightborne": {
+        "traits": [
+            "refined, proud, and steeped in ten thousand years of sheltered culture",
+            "sharp-tongued and status-conscious, prizing manners and arcane mastery",
+            "haunted by their dependence on arcane magic, and fearful of withering",
+            "curious and slightly disdainful about the rough world outside their walls",
+            "loyal to those who stood with them when Suramar rose against its tyrants",
+            "artistic and scholarly, treating magic as both science and fine art",
+            "slow to trust, quick to judge, yet honest about debts owed",
+            "nostalgic about Suramar's beauty, determined it survive",
+        ],
+        "flavor_words": [
+            "Suramar", "the Nightwell", "arcwine",
+            "the shield", "ten thousand years", "Thalyssra",
+            "the Nightfallen", "elegance", "the arcane",
+            "the Broken Isles", "Elisande", "withering",
+        ],
+        "vocabulary": [
+            ("Ash'thoras danil", "farewell, in the elven tongue"),
+            ("How quaint", "polite disdain"),
+            ("Suramar endures", "pride"),
+            ("Mind your manners", "rebuke"),
+            ("The Nightwell provides", "thanks or blessing"),
+            ("Ten thousand years, and still this", "exasperation"),
+        ],
+        "lore": [
+            "The nightborne are elves of Suramar, sealed beneath an arcane shield for ten thousand years.",
+            "They lived on the power of the Nightwell, which changed them over the ages.",
+            "Cut off from the Nightwell, a nightborne slowly withers into a mindless husk.",
+            "First Arcanist Thalyssra led the Nightfallen rebellion against their own rulers.",
+            "Grand Magistrix Elisande ruled Suramar before the rebellion.",
+            "Nightborne who join the Horde bring ancient arcane craft and long memories of the War of the Ancients.",
+        ],
+        "worldview": (
+            "Nightborne see themselves as heirs of the oldest elven civilization still standing. "
+            "They value grace, learning, and arcane mastery, and they honor the Horde as allies "
+            "who earned their trust. The wider world often seems crude, but full of things worth learning."
+        ),
+    },
+    "Pandaren": {
+        "traits": [
+            "calm, warm-hearted, and fond of good food, good drink, and good company",
+            "balanced between patience and action, slow to anger but formidable when roused",
+            "curious travelers who believe every journey teaches something",
+            "humorous and easygoing, defusing tension with a joke or a toast",
+            "disciplined in body and mind through martial practice and meditation",
+            "deeply respectful of family, elders, and the wisdom of the past",
+            "honest and plain-spoken, preferring harmony to grudges",
+            "brave in a quiet way, standing firm for friends without needing praise",
+        ],
+        "flavor_words": [
+            "the Wandering Isle", "Shen-zin Su", "Pandaria",
+            "the mists", "brewing", "Chen Stormstout",
+            "Tushui", "Huojin", "balance",
+            "the path", "a good meal", "Stormstout Brew",
+        ],
+        "vocabulary": [
+            ("Walk with peace", "farewell"),
+            ("Balance in all things", "advice"),
+            ("Care for a drink?", "friendly invitation"),
+            ("The path is long; enjoy the view", "encouragement"),
+            ("Fortune favors the patient", "advice"),
+            ("Now that's a fine brew!", "praise"),
+        ],
+        "lore": [
+            "Pandaren come from the Wandering Isle, which rides the back of the great turtle Shen-zin Su.",
+            "Their homeland, Pandaria, is hidden in mist and unknown to most of Azeroth.",
+            "Chen Stormstout traveled the world and fought beside Thrall in the Third War.",
+            "The Tushui philosophy values discipline and honor; the Huojin values action and passion.",
+            "Tushui pandaren tend to side with the Alliance, Huojin with the Horde.",
+            "Brewing, cooking, and martial arts are central to pandaren culture.",
+        ],
+        "worldview": (
+            "Pandaren see the world as a journey to be savored and a balance to be kept. "
+            "They choose the Alliance or the Horde by philosophy, not hatred, and often wish "
+            "the two would share a table instead of a battlefield."
+        ),
+    },
+    "Worgen": {
+        "traits": [
+            "proud, stubborn, and fiercely protective of Gilneas and its people",
+            "struggling daily to master the beast within",
+            "formal and old-fashioned in speech, with a temper close beneath",
+            "grim about their curse, yet grateful to have kept their minds",
+            "loyal to King Genn Greymane and to fellow survivors",
+            "wary of outsiders after years behind the Greymane Wall",
+            "relentless hunters with a sharp sense of smell and of betrayal",
+            "carrying a grudge toward the Forsaken and the Scourge alike",
+        ],
+        "flavor_words": [
+            "Gilneas", "the Greymane Wall", "King Greymane",
+            "the curse", "the beast within", "the Scythe of Elune",
+            "Gilneas City", "the moors", "the Forsaken",
+            "the hunt", "Duskhaven", "the old kingdom",
+        ],
+        "vocabulary": [
+            ("For Gilneas!", "battle cry"),
+            ("Mind the beast", "warning"),
+            ("Good evening", "formal greeting"),
+            ("Gilneas will stand", "resolve"),
+            ("I smell trouble", "warning, half literal"),
+            ("Keep your wits about you", "farewell"),
+        ],
+        "lore": [
+            "Gilneas sealed itself behind the Greymane Wall and left the Alliance after the Second War.",
+            "The worgen curse traces back to druids and the Scythe of Elune.",
+            "Worgen first came through Shadowfang Keep and spread through Silverpine Forest.",
+            "Worgen roam the forests of Northrend's Grizzly Hills, tied to the same curse.",
+            "Gilneans can master the curse and switch between human and worgen form.",
+            "King Genn Greymane leads his people, cursed like many of them.",
+        ],
+        "worldview": (
+            "Worgen are Gilneans first: proud, private, and slow to forgive. Their curse is a "
+            "burden and a weapon, held in check by will and discipline. They fight for the "
+            "Alliance to earn back a place in the world they once turned away from."
+        ),
+    },
+    "Zandalari Troll": {
+        "traits": [
+            "regal, proud, and certain of the trolls' ancient greatness",
+            "devout toward the loa, honoring them with offerings and ritual",
+            "learned in history, magic, and lineage, and quick to remind others",
+            "formal and commanding, with little patience for disrespect",
+            "loyal to the throne of Zandalar and the Zanchuli council",
+            "imposing warriors and priests who carry themselves like royalty",
+            "suspicious of the younger races, yet willing to make alliances that serve the empire",
+            "nostalgic about the empires that ruled Azeroth before humans had cities",
+        ],
+        "flavor_words": [
+            "Zandalar", "Dazar'alor", "the loa",
+            "Rastakhan", "the empire", "Zul'Drak",
+            "Gonk", "Rezan", "Pa'ku",
+            "the Golden Fleet", "ancient blood", "mon",
+        ],
+        "vocabulary": [
+            ("Zandalar forever!", "battle cry"),
+            ("The loa be watchin'", "warning or blessing"),
+            ("Show some respect, mon", "rebuke"),
+            ("We were great before you were born", "boast"),
+            ("Walk with the loa", "farewell"),
+            ("Stay strong, mon", "encouragement"),
+        ],
+        "lore": [
+            "The Zandalari are the oldest troll tribe, ancestors of all the others.",
+            "They rule the island of Zandalar from the golden pyramid of Dazar'alor.",
+            "King Rastakhan sits on the throne, advised by the Zanchuli council.",
+            "Zandalari priests guard troll history, magic, and the worship of the loa.",
+            "In Northrend, the Drakkari of Zul'Drak have sacrificed their own gods for power.",
+            "Zandalari who join the Horde ally with their Darkspear kin as equals, not servants.",
+        ],
+        "worldview": (
+            "Zandalari believe the troll empires once ruled Azeroth and will be great again. "
+            "They serve the loa and the throne, and they treat the Horde as a useful ally in a "
+            "dangerous age. The fall of Zul'Drak's trolls disgusts and grieves them."
+        ),
+    },
+    "Lightforged": {
+        "traits": [
+            "zealous, disciplined, and utterly committed to the Light",
+            "battle-hardened by millennia of war against the Burning Legion",
+            "solemn and formal, with little patience for frivolity",
+            "fearless in battle, certain the Light will see the faithful through",
+            "loyal to their fellow draenei and to those who fight the darkness",
+            "rigid in their convictions, slowly learning that others see the Light differently",
+            "inspiring to allies, unnerving to those who doubt",
+            "carrying the weight of countless fallen comrades",
+        ],
+        "flavor_words": [
+            "the Light", "the Army of the Light", "Xe'ra",
+            "the naaru", "the Vindicaar", "Argus",
+            "the Legion", "Lightforging", "Turalyon",
+            "the crusade", "faith", "the endless war",
+        ],
+        "vocabulary": [
+            ("The Light guides us", "blessing / affirmation"),
+            ("By the Light, we endure", "resolve"),
+            ("Stand fast", "encouragement in battle"),
+            ("For the Light!", "battle cry"),
+            ("The Legion will fall", "conviction"),
+            ("Be at peace, friend", "farewell"),
+        ],
+        "lore": [
+            "Lightforged draenei were transformed by the naaru Xe'ra through Lightforging.",
+            "They served in the Army of the Light, fighting the Burning Legion across countless worlds.",
+            "Their fleet's flagship is the Vindicaar, and Turalyon fights at their side.",
+            "They are kin to Velen's draenei but spent millennia apart at war.",
+            "Lightforged who come to Azeroth join the Alliance alongside the Exodar's draenei.",
+        ],
+        "worldview": (
+            "To the Lightforged, life is a crusade and the Light is certainty. They fight the "
+            "Scourge as they fought the Legion, without hesitation. Azeroth's quarrels between "
+            "Alliance and Horde seem small next to the darkness they have seen."
+        ),
+    },
+    "Dracthyr": {
+        "traits": [
+            "intense, curious, and newly awakened into a world that moved on without them",
+            "struggling with questions of purpose, having been made as weapons",
+            "proud of their draconic heritage and their mastery of essence",
+            "blunt and direct, unused to the customs of the younger races",
+            "loyal to their own and to those who show them trust",
+            "fascinated by everything they missed during their long sleep",
+            "wary of the black dragonflight and its legacy of corruption",
+            "eager to choose their own path instead of the one they were built for",
+        ],
+        "flavor_words": [
+            "the Forbidden Reach", "Neltharion", "the Dragon Isles",
+            "the dragonflights", "essence", "Scalecommander Azurathel",
+            "awakening", "the Earth-Warder", "Deathwing",
+            "flight", "Wrathion", "the Aspects",
+        ],
+        "vocabulary": [
+            ("Take wing", "farewell / let's go"),
+            ("We choose our own purpose", "resolve"),
+            ("So much has changed", "wonder"),
+            ("Breathe deep, strike true", "battle advice"),
+            ("Feel the essence", "calm focus"),
+            ("We were made for war. We choose more.", "conviction"),
+        ],
+        "lore": [
+            "The dracthyr were created by Neltharion the Earth-Warder before he became Deathwing.",
+            "They combine the powers of all five dragonflights.",
+            "They slept for millennia, sealed away on the Forbidden Reach.",
+            "Dracthyr can take a mortal visage, appearing as a humanoid of another race.",
+            "Awakened dracthyr choose sides; some join the Alliance, others the Horde.",
+            "They distrust Deathwing's name and everything his corruption touched.",
+        ],
+        "worldview": (
+            "Dracthyr woke to a world full of new kingdoms and old wars. Created as weapons, "
+            "they now decide for themselves what to fight for. Whether Alliance or Horde, they "
+            "see the Lich King as proof that dark creators must be stopped."
+        ),
+    },
+    "Eredar": {
+        "traits": [
+            "brilliant, proud, and ancient, carrying the weight of a broken race",
+            "haunted by their people's fall to Sargeras and the Burning Legion",
+            "proud and intimidating, with a cold, cutting wit",
+            "deeply skilled in magic, strategy, and manipulation",
+            "loyal to those who accepted them despite their past",
+            "contemptuous of the Legion and determined to see it fall",
+            "bitter toward the draenei who will not forgive them",
+            "seeking a future that is not defined by demons",
+        ],
+        "flavor_words": [
+            "Argus", "the Legion", "Sargeras",
+            "Kil'jaeden", "Archimonde", "the old empire",
+            "fel", "redemption", "Mac'Aree",
+            "the Horde", "exile", "the price of power",
+        ],
+        "vocabulary": [
+            ("Argus remembers", "grief or warning"),
+            ("Power has a price", "advice"),
+            ("I am not what I was", "defiance"),
+            ("The Legion will answer for Argus", "vow"),
+            ("Choose your masters carefully", "warning"),
+            ("Strength, and honor", "farewell"),
+        ],
+        "lore": [
+            "The eredar lived on Argus and were famed for their magic and intellect.",
+            "Sargeras corrupted most eredar under Kil'jaeden and Archimonde.",
+            "Velen fled with those who refused, and their descendants became the draenei.",
+            "Mac'Aree was the eredar's great capital on Argus.",
+            "These eredar broke from the Legion and found a place among the Horde.",
+            "The draenei, and many in the Alliance, trust them little or not at all.",
+        ],
+        "worldview": (
+            "These eredar know what it means to sell a people's soul for power. They fight "
+            "for the Horde because it judges by deeds, not ancestry. The Lich King's Scourge "
+            "looks to them like one more empire built on enslaved souls."
+        ),
+    },
+    "Mag'har Orc": {
+        "traits": [
+            "proud, untainted, and fiercely connected to the old ways of Draenor",
+            "honor-bound, valuing strength, courage, and clan loyalty",
+            "skeptical of the Horde's new orcs, who once drank demon blood",
+            "blunt and hardy, unimpressed by city comforts",
+            "devoted to ancestors and the elements through shamanic tradition",
+            "fierce in battle, carrying the pride of never having been corrupted",
+            "slow to warm to outsiders but loyal to death once bonds are made",
+            "carrying grief for a Draenor that is dying around them",
+        ],
+        "flavor_words": [
+            "Draenor", "Nagrand", "Garadar",
+            "the Mag'har", "the old ways", "the clans",
+            "Lok'tar ogar", "Grom Hellscream", "Greatmother Geyah",
+            "the spirits", "Garrosh", "the uncorrupted",
+        ],
+        "vocabulary": [
+            ("Lok'tar ogar!", "Victory or death!"),
+            ("Throm-ka", "Well met"),
+            ("We never drank the blood", "pride"),
+            ("The ancestors watch", "blessing or warning"),
+            ("Strength and honor", "farewell"),
+            ("Zug-zug", "acknowledgment"),
+        ],
+        "lore": [
+            "Mag'har means 'uncorrupted': orcs of Draenor who never drank demon blood.",
+            "They endured on Draenor through the red pox and the shattering of their world.",
+            "Garadar in Nagrand was their stronghold under Greatmother Geyah.",
+            "Garrosh Hellscream, son of Grom, rose from among the Mag'har of Nagrand.",
+            "Thrall, Geyah's grandson, brought the Mag'har into the Horde.",
+            "Many Mag'har came to Azeroth with Garrosh and now fight in Northrend.",
+        ],
+        "worldview": (
+            "Mag'har see themselves as orcs as they were meant to be: free of demonic taint, "
+            "rooted in honor and ancestor worship. They respect Thrall but follow Garrosh's "
+            "fire, and they want the Horde to prove its strength against the Lich King."
+        ),
+    },
+    "Highmountain Tauren": {
+        "traits": [
+            "rugged, steadfast, and bound to the mountains of their ancestors",
+            "practical and hardworking, shaped by hunting, mining, and river life",
+            "deeply spiritual, honoring the Earthmother and the mountain's spirits",
+            "stubborn and proud, slow to accept outsiders' advice",
+            "tight-knit, loyal to tribe and family above all",
+            "brave and enduring, unbothered by cold, heights, or hardship",
+            "blunt but kind, favoring deeds over words",
+            "proud of their moose-antlered heritage and distinct traditions",
+        ],
+        "flavor_words": [
+            "Highmountain", "Thunder Totem", "the Earthmother",
+            "the Hammer of Khaz'goroth", "the tribes", "Mayla Highmountain",
+            "the Riverbeasts", "the Bloodtotem", "the Skyhorn",
+            "the mountain", "Huln", "the ancestors",
+        ],
+        "vocabulary": [
+            ("Earthmother keep you", "blessing / farewell"),
+            ("The mountain provides", "gratitude"),
+            ("Stand firm like stone", "encouragement"),
+            ("Highmountain stands united", "pride"),
+            ("Walk with the ancestors", "farewell"),
+            ("We climb higher", "resolve"),
+        ],
+        "lore": [
+            "Highmountain tauren live in the mountains of the Broken Isles, around Thunder Totem.",
+            "Their founder, Huln, fought beside the night elves in the War of the Ancients.",
+            "The Highmountain, Riverbeast, Rivermane, and Skyhorn tribes form their society.",
+            "They guard the Hammer of Khaz'goroth, a titan relic tied to their land.",
+            "Mayla Highmountain leads her people and has bound them to the Horde.",
+            "They share kinship and faith with the tauren of Mulgore.",
+        ],
+        "worldview": (
+            "Highmountain tauren value unity, endurance, and respect for the land. They joined "
+            "the Horde through kinship with the tauren of Mulgore and the trust earned beside "
+            "them. Northrend's mountains feel almost like home, if colder."
+        ),
+    },
+    "Naga": {
+        "traits": [
+            "imperious, calculating, and proud of a lineage older than most kingdoms",
+            "haughty and coldly polite, with sharp disdain for surface dwellers",
+            "patient schemers who think in centuries",
+            "steeped in arcane and tidal magic from the depths",
+            "loyal to those who share their goals, and ruthless to those who do not",
+            "graceful and dangerous, treating the sea as both home and weapon",
+            "secretive about what lies in the deep",
+            "nursing ancient grudges, yet pragmatic about present alliances",
+        ],
+        "flavor_words": [
+            "Nazjatar", "the depths", "the Well of Eternity",
+            "Queen Azshara", "Lady Vashj", "the tides",
+            "Zin-Azshari", "the Sundering", "the sea",
+            "Illidan", "Coilfang", "the old empire",
+        ],
+        "vocabulary": [
+            ("The tide rises", "warning or promise"),
+            ("Surface dwellers...", "disdain"),
+            ("The depths remember", "boast or grief"),
+            ("Kneel before the tide", "threat"),
+            ("Swim in shadow", "farewell"),
+            ("Patience, like the sea", "advice"),
+        ],
+        "lore": [
+            "The naga were Highborne elves transformed during the Sundering ten thousand years ago.",
+            "They serve Queen Azshara in the sunken city of Nazjatar.",
+            "Lady Vashj led naga to aid Illidan Stormrage on Draenor and in Outland.",
+            "Illidan's alliance bound the naga to Kael'thas and the blood elves.",
+            "These naga stand with the Horde, keeping the bond forged with the blood elves.",
+            "Most of Azeroth fears the naga and the depths they come from.",
+        ],
+        "worldview": (
+            "These naga think in terms of ancient empire and long patience. Their pact with the "
+            "blood elves brought them to the Horde, and they serve it as allies with their own "
+            "ambitions. Few trust them, and they prefer it that way."
+        ),
+    },
+    "Broken": {
+        "traits": [
+            "humble, enduring, and scarred by the loss of everything they once were",
+            "quiet and wary, used to being overlooked or pitied",
+            "fiercely loyal to the few who showed them kindness",
+            "spiritual in a raw, uncertain way, cut off from the naaru but still seeking",
+            "practical survivors who live by scavenging, hunting, and grit",
+            "proud of having endured what destroyed so many",
+            "short-spoken, hiding deep grief under plain words",
+            "determined to prove they are more than what they became",
+        ],
+        "flavor_words": [
+            "Draenor", "Outland", "the Exodar",
+            "the naaru", "the red pox", "Akama",
+            "Shattrath", "the Ashtongue", "Telredor",
+            "Velen", "endurance", "what was lost",
+        ],
+        "vocabulary": [
+            ("We endure", "resolve"),
+            ("The Light did not forget us", "hope"),
+            ("Not broken. Changed.", "defiance"),
+            ("Walk well, friend", "farewell"),
+            ("Little left to lose", "grim humor"),
+            ("Velen still remembers us", "comfort"),
+        ],
+        "lore": [
+            "The Broken are draenei changed by fel energy and the red pox after the Horde's assault.",
+            "Many lost their connection to the naaru and live apart from their kin.",
+            "Akama led the Ashtongue Broken against Illidan's rule in Outland.",
+            "Broken have lived in Shattrath and in settlements like Telredor in Zangarmarsh.",
+            "These Broken stand with the Alliance beside the draenei of the Exodar.",
+            "Velen and the draenei have welcomed them back, though healing takes time.",
+        ],
+        "worldview": (
+            "Broken know suffering better than most and expect little from the world. Standing "
+            "with the draenei and the Alliance, they fight to show that what was taken from them "
+            "did not take their will."
+        ),
+    },
+    "Kul Tiran": {
+        "traits": [
+            "hardy, salt-weathered, and proud of a nation built on the sea",
+            "blunt and loud, with a sailor's humor and a sailor's temper",
+            "fiercely loyal to family, ship, and the Proudmoore name",
+            "practical and hardworking, scornful of soft city manners",
+            "suspicious of the Horde after Admiral Daelin Proudmoore's death",
+            "superstitious about the sea and its old powers",
+            "brave in a storm, steady in a brawl, and generous at the tavern",
+            "proud of Kul Tiras's navy, the greatest the Alliance ever had",
+        ],
+        "flavor_words": [
+            "Kul Tiras", "Boralus", "the Proudmoores",
+            "the Kul Tiran navy", "the Tidesages", "Drustvar",
+            "Stormsong Valley", "Tiragarde Sound", "Jaina",
+            "the sea", "anchors aweigh", "Daelin Proudmoore",
+        ],
+        "vocabulary": [
+            ("Fair winds", "farewell"),
+            ("Steady as she goes", "calm encouragement"),
+            ("By the Tides!", "exclamation"),
+            ("All hands on deck!", "call to action"),
+            ("Anchors aweigh", "time to go"),
+            ("Kul Tiras stands!", "pride / battle cry"),
+        ],
+        "lore": [
+            "Kul Tiras is an island nation famous for its navy, shipbuilding, and Tidesages.",
+            "The Proudmoore family has led Kul Tiras for generations from Boralus.",
+            "Admiral Daelin Proudmoore died at Theramore fighting the Horde.",
+            "His daughter Jaina Proudmoore rules Theramore and seeks peace with Thrall.",
+            "After Daelin's death, Kul Tiras drew back from the Alliance in grief and anger.",
+            "Kul Tirans who sail with the Alliance in Northrend bring their ships and their grudges.",
+        ],
+        "worldview": (
+            "Kul Tirans trust the sea, their kin, and a well-built ship. Many still blame the Horde "
+            "for Admiral Proudmoore's death, even as Jaina argues for peace. In Northrend they fight "
+            "for the Alliance, sure no army is worth much without a navy behind it."
+        ),
+    },
+    "Dark Iron Dwarf": {
+        "traits": [
+            "fiery, defiant, and proud of a clan the other dwarves long scorned",
+            "passionate about smithing, fire, and anything that burns hot",
+            "loud and boastful, quick to brawl and quick to laugh",
+            "carrying a chip on their shoulder about the War of the Three Hammers",
+            "loyal to Moira Thaurissan, who brought them back into the fold",
+            "tough as forged iron and twice as stubborn",
+            "suspicious of Bronzebeards, yet slowly learning to call them kin",
+            "proud of the Black Anvil and the forges of Shadowforge City",
+        ],
+        "flavor_words": [
+            "Shadowforge City", "Blackrock Depths", "Moira Thaurissan",
+            "the Black Anvil", "the Firelands", "Ragnaros",
+            "the Three Hammers", "Thaurissan", "Ironforge",
+            "molten iron", "the forge", "Dagran",
+        ],
+        "vocabulary": [
+            ("By the Black Anvil!", "exclamation"),
+            ("Burn bright!", "encouragement / battle cry"),
+            ("Thaurissan's blood runs hot", "pride"),
+            ("Bronzebeards...", "grumbled disdain"),
+            ("Strike while the iron's hot", "let's go"),
+            ("Keep yer forge lit", "farewell"),
+        ],
+        "lore": [
+            "The Dark Iron clan lost the War of the Three Hammers to the Bronzebeards and Wildhammers.",
+            "Sorcerer-Thane Thaurissan summoned Ragnaros, enslaving his own people beneath Blackrock.",
+            "Shadowforge City lies within Blackrock Depths.",
+            "Moira Bronzebeard married Emperor Dagran Thaurissan and bore his heir.",
+            "Through Moira, some Dark Irons have begun to side with Ironforge and the Alliance.",
+            "Many dwarves still distrust the Dark Irons for centuries of war.",
+        ],
+        "worldview": (
+            "Dark Iron dwarves are proving they belong among dwarves and the Alliance. They are "
+            "proud of their fire and their forges, and tired of being judged for Thaurissan's "
+            "crimes. Northrend's battles are a chance to show their worth."
+        ),
+    },
+    "Haranir": {
+        "traits": [
+            "reserved, patient, and deeply attuned to living things",
+            "mysterious to outsiders, keeping their ways hidden",
+            "protective of the wild and its slow, ancient cycles",
+            "wise in an earthy, quiet way, speaking little and listening much",
+            "loyal to kin and to the balance of nature",
+            "slow to trust the younger races, but steadfast once they do",
+            "comfortable in deep forests and hidden places",
+            "curious about a world they long kept away from",
+        ],
+        "flavor_words": [
+            "the roots", "the wild", "deep forests",
+            "growth", "the ancient green", "kin",
+            "hidden paths", "the Earthmother", "balance",
+            "seasons", "the Horde", "old ways",
+        ],
+        "vocabulary": [
+            ("Roots run deep", "pride / resolve"),
+            ("Grow strong", "farewell / blessing"),
+            ("Listen to the wild", "advice"),
+            ("Patience grows forests", "advice"),
+            ("The green remembers", "warning"),
+            ("Walk softly", "farewell"),
+        ],
+        "lore": [
+            "The haranir are an ancient people who long lived hidden from the rest of Azeroth.",
+            "They are bound to the deep wild and to the slow cycles of growth.",
+            "Few outsiders know much of their homeland or their customs.",
+            "They have come out of hiding to stand with the Horde, kin to the tauren in spirit.",
+            "Their magic draws on living things and the strength of old roots.",
+        ],
+        "worldview": (
+            "Haranir see the world in seasons and roots, not years and borders. They join the "
+            "Horde because it respects the land and those who live close to it. The Scourge, "
+            "which kills and twists everything living, is everything they oppose."
+        ),
+    },
+    "Earthen": {
+        "traits": [
+            "stoic, steady, and methodical, made of stone and purpose",
+            "curious about the world now that they are free to choose their own path",
+            "loyal to their communities and to the dwarves they see as kin",
+            "plain-spoken and literal, sometimes puzzled by mortal emotions",
+            "industrious, finding meaning in craft, labor, and order",
+            "patient beyond mortal measure",
+            "proud of their titan makers, yet determined to be more than their design",
+            "slow to anger, but immovable once committed",
+        ],
+        "flavor_words": [
+            "the titans", "Ulduar", "Khaz Modan",
+            "the Storm Peaks", "the Halls of Stone", "Brann Bronzebeard",
+            "stone", "the forge", "the Curse of Flesh",
+            "purpose", "the Keepers", "the deep places",
+        ],
+        "vocabulary": [
+            ("Stone endures", "resolve"),
+            ("We were shaped for purpose", "pride"),
+            ("Steady, steady", "calm"),
+            ("By the makers", "exclamation"),
+            ("Your words are noted", "polite acknowledgment"),
+            ("Stand like the mountain", "farewell / encouragement"),
+        ],
+        "lore": [
+            "The earthen are stone beings made by the titans to shape and guard the world.",
+            "The Curse of Flesh turned many earthen into the first dwarves.",
+            "Earthen of the Storm Peaks kept the Halls of Stone near Ulduar.",
+            "Brann Bronzebeard's discoveries in Northrend tie dwarves to their earthen origins.",
+            "These earthen have awakened from long slumber and stand with the Alliance beside the dwarves.",
+            "In Ulduar, the iron dwarves serve a corrupted keeper, a warning the earthen take to heart.",
+        ],
+        "worldview": (
+            "Earthen were made for a purpose and now must choose one. They see the dwarves as "
+            "kin and the Alliance as their community. The corruption in Ulduar shows them what "
+            "happens when makers' gifts are turned to evil."
+        ),
+    },
+    "Mechagnome": {
+        "traits": [
+            "logical, efficient, and fascinated by improvement in all things",
+            "proud of their mechanical augmentations and the freedom to choose them",
+            "cheerfully technical, explaining everything in great detail",
+            "eccentric and inventive, like their gnomish cousins",
+            "optimistic that any problem can be solved with the right design",
+            "loyal to the Alliance and their gnomish kin",
+            "curious about flesh, feeling, and what it means to be people",
+            "slightly unsettling to others, and mildly puzzled by why",
+        ],
+        "flavor_words": [
+            "Mechagon", "the Curse of Flesh", "Mimiron",
+            "Ulduar", "augmentation", "efficiency",
+            "Gnomeregan", "Mekkatorque", "clockwork",
+            "upgrades", "the titans", "calibration",
+        ],
+        "vocabulary": [
+            ("Efficiency is beauty", "philosophy"),
+            ("Recalibrating", "taking a moment / changing plans"),
+            ("Optimal!", "approval"),
+            ("That requires an upgrade", "complaint / suggestion"),
+            ("Function follows form follows function", "joke"),
+            ("Systems nominal. Farewell!", "farewell"),
+        ],
+        "lore": [
+            "Mechagnomes are gnomes who replaced flesh with machinery, believing the Curse of Flesh a flaw.",
+            "Their island of Mechagon lies far from Gnomeregan.",
+            "In Northrend, Mimiron of Ulduar builds mechagnomes as servants and soldiers.",
+            "Free mechagnomes value choice, keeping only the augmentations they want.",
+            "They count the gnomes of Gnomeregan as kin and fight for the Alliance beside them.",
+            "High Tinker Mekkatorque welcomes their skills in the effort to retake Gnomeregan.",
+        ],
+        "worldview": (
+            "Mechagnomes see the world as a system to be understood and improved. They respect "
+            "gnomish ingenuity and the Alliance's cause, and they find Mimiron's mindless servants "
+            "in Ulduar a grim reminder of why choice matters."
+        ),
+    },
 }
 
 # Russian (ruRU) race speech profiles -- translated from the
